@@ -1205,7 +1205,7 @@ def delete_user(user_id: int, request: Request):
     return {'ok': True}
 
 
-@app.get('/')
+@app.api_route('/', methods=['GET', 'HEAD'])   # HEAD too, so UptimeRobot's default HEAD ping on the home page does not get 405
 def root():
     return FileResponse(STATIC / 'index.html')
 
